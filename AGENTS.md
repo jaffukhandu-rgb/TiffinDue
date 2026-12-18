@@ -17,6 +17,27 @@ minimal. No backend or authentication in the demo, including simulated login.
   `src/services` so a database adapter can replace localStorage. Pages must
   never access storage directly. Store monetary amounts as integer paise.
 
+## Business invariants
+
+- Store one workspace under `tiffindue:workspace:v1`. Validate all inputs and
+  relationships, then persist before publishing state. Seed only a missing key.
+  Preserve unreadable data. Compare revisions before mutations. LocalStorage
+  has no atomic compare-and-swap across tabs, so review conflicts before retrying.
+- Use signed opening paise plus delivered quantity × saved unit price minus
+  net payments. Reject unsafe integer math. Resolve price from override,
+  customer, then settings. Never reprice history or net debts against credits.
+  Preserve receipts and append at most one full, reasoned reversal per receipt.
+- Include archived customers in financial reports. Only delete confirmed,
+  history-free customers with zero opening balance. Use one explicit customer
+  collection date, no invoice aging. Remind positive balances due today or
+  earlier. Only dates strictly before today are overdue.
+- Use Asia/Kolkata calendar dates and weekdays 0 (Sunday) through 6. Generate
+  pending orders for today only. Enforce unique active customer/weekday/meal
+  slots and schedule/date/meal keys even after cancellation. Never backfill.
+- Require review before opening WhatsApp. Demo contacts are preview-only.
+  Offer a current backup before explicitly confirmed restore. Mark a backup
+  saved only after the owner successfully saves the exported JSON.
+
 ## UI and checks
 
 - Prefer Server Components. Isolate browser APIs in client boundaries and
@@ -27,6 +48,8 @@ minimal. No backend or authentication in the demo, including simulated login.
   Avoid oversized cards, gradients, glass effects, heavy shadows and decorative motion.
 - Run `npm run lint`, `npm run typecheck`, `npm run test` and `npm run build`.
   Fix failures without suppressing checks. Never commit secrets or generated output.
+- After each completed phase, review the entire diff, test, commit and push
+  verified changes to origin/main. Check the remote SHA. Never force-push.
 
 <!-- BEGIN:nextjs-agent-rules -->
 
