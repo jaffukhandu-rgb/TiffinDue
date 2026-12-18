@@ -1,4 +1,24 @@
 .mobile-label { display:none }
+.strip strong.danger { color:var(--danger) }
+.queue .tabs { margin:6px 0 0 }
+.queue .actions .btn { font-size:12px }
+.queue .actions .btn:first-child:not(:only-child) { border-color:transparent; color:var(--accent) }
+.queue td:last-child { width:285px }
+@media (max-width:1100px) {
+  .financial strong { font-size:22px }
+  .queue td:last-child { width:260px }
+}
+@media (max-width:760px) {
+  .financial > div:last-child { grid-column:1 / -1 }
+  .queue td:last-child { width:auto }
+  .queue td:first-child { flex:1 0 55% }
+  .queue td.numeric::before { display:none }
+  .queue td.numeric { margin-left:auto }
+  .queue td.numeric { font-size:16px }
+  .queue .actions { justify-content:space-between }
+  .queue .actions .btn:only-child { margin-left:auto }
+  .queue tr { gap:4px 8px }
+}
 @media (max-width:760px) {
   .mobile-label { display:inline; text-transform:capitalize; color:var(--muted) }
 }

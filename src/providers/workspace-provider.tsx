@@ -21,6 +21,7 @@ type Context = State & {
   metrics: ReturnType<typeof metrics> | null;
   execute: (command: Command) => Promise<Workspace>;
   backup: () => Promise<string>;
+  readCurrent: () => Promise<Workspace>;
   preview: WorkspaceRepository["preview"];
   refresh: () => Promise<void>;
 };
@@ -123,6 +124,7 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
   const summary = useMemo(() => workspace ? metrics(workspace, today) : null, [workspace, today]);
   const value = useMemo<Context>(() => ({
     ...state, metrics: summary, execute, refresh,
+    readCurrent: async () => ready().repo.load(),
     backup: async () => {
       const { repo, revision } = ready();
       return repo.backup(revision);

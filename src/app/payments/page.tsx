@@ -1,6 +1,5 @@
-import { Empty } from "@/components/ui/controls";
+import { Payments } from "@/features/payments";
 
 export default function Page() {
-  return <><h1>Payments</h1>
-    <Empty>This workspace section is in development.</Empty></>;
+  return <Payments />;
 }
