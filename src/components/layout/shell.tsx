@@ -65,7 +65,7 @@ export function Shell({ children, initialTheme, collapsed }: {
           <Link href={current[0]}>{current[1]}</Link>{profile && <><ChevronRight size={14} />Profile</>}</div>
         <Link className="mobile-brand" href="/"><Utensils size={18} />TiffinDue</Link>
         <span className="local">Local demo</span>
-        <span className="save" role="status">{saveStatus === "saving" ? "Saving…" : saveStatus === "saved" ? "Saved" : ""}</span>
+        <span className={"save " + saveStatus} role="status">{saveStatus === "saving" ? "Saving…" : saveStatus === "saved" ? "Saved" : ""}</span>
         <ThemeSwitch />
       </header>
       <div className="content">

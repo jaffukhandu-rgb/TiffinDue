@@ -74,6 +74,23 @@ export function customerLedger(workspace: Workspace, id: string) {
   return ledger(customer, entries(workspace).get(id));
 }
 
+export function ledgerTotals(rows: ReturnType<typeof customerLedger>["rows"]) {
+  let billed = 0, paid = 0;
+  for (const row of rows) {
+    if (row.type === "order") billed = checked(billed + row.changePaise);
+    else paid = checked(paid - row.changePaise);
+  }
+  return { billed, paid };
+}
+
+export function customerAccounts(workspace: Workspace, today: string) {
+  const grouped = entries(workspace);
+  return workspace.customers.map(customer => {
+    const balance = ledger(customer, grouped.get(customer.id)).balancePaise;
+    return { customer, balance, status: dueStatus(balance, customer.dueDate, today) };
+  });
+}
+
 export function customerBalance(workspace: Workspace, id: string) {
   return customerLedger(workspace, id).balancePaise;
 }

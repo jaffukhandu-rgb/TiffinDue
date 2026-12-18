@@ -139,7 +139,8 @@ body:has(dialog[open]) { overflow:hidden }
   .dialog-head,.pad,.foot { padding:14px 16px }
   input,select,textarea { font-size:16px }
   .save { font-size:0 }
-  .save:not(:empty)::after { content:"✓"; font-size:12px }
+  .save:not(:empty)::after { content:"…"; font-size:12px }
+  .save.saved::after { content:"✓" }
   .heading { gap:10px; margin-bottom:14px }
 }
 @media (max-width:380px) {
@@ -148,6 +149,15 @@ body:has(dialog[open]) { overflow:hidden }
   .mobile-brand { font-size:15px }
   .local { max-width:35px; line-height:13px }
   .bottom :is(a,button) { font-size:10px }
+}
+@media (min-height:440px) {
+  dialog { scroll-padding-bottom:90px }
+  dialog .foot { position:sticky; bottom:0; z-index:1 }
+}
+@media (max-width:310px) {
+  .mobile-brand svg { display:none }
+  .mobile-brand { white-space:nowrap; font-size:14px }
+  .topbar { padding-inline:5px; gap:2px }
 }
 @media (prefers-reduced-motion:reduce) {
   *,*::before,*::after { transition-duration:0s!important; animation-duration:0s!important }

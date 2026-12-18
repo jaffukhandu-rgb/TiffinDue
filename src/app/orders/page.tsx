@@ -1,6 +1,5 @@
-import { Empty } from "@/components/ui/controls";
+import { Orders } from "@/features/orders";
 
 export default function Page() {
-  return <><h1>Orders</h1>
-    <Empty>This workspace section is in development.</Empty></>;
+  return <Orders />;
 }

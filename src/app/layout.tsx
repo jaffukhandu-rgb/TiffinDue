@@ -6,6 +6,7 @@ import { cookies } from "next/headers";
 import { Shell } from "@/components/layout/shell";
 import "./globals.css";
 import "./workspace.css";
+import "./operations.css";
 
 export const metadata: Metadata = {
   title: "TiffinDue",

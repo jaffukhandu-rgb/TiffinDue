@@ -1,6 +1,5 @@
-import { Empty } from "@/components/ui/controls";
+import { Directory } from "@/features/customers";
 
 export default function Page() {
-  return <><h1>Customers</h1>
-    <Empty>This workspace section is in development.</Empty></>;
+  return <Directory />;
 }
