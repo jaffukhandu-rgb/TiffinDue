@@ -43,11 +43,11 @@ export function Empty({ children }: { children: ReactNode }) {
   return <div className="empty"><Inbox size={22} />{children}</div>;
 }
 
-export function Table({ columns, children, empty = "No matching records" }: {
-  columns: string[]; children: ReactNode[][]; empty?: string;
+export function Table({ columns, children, empty = "No matching records", className }: {
+  columns: string[]; children: ReactNode[][]; empty?: string; className?: string;
 }) {
   if (!children.length) return <Empty>{empty}</Empty>;
-  return <table><thead><tr>{columns.map(c => <th key={c} className={c.startsWith("#") ? "numeric" : ""}>{c.replace(/^#/, "")}</th>)}</tr></thead>
+  return <table className={className}><thead><tr>{columns.map(c => <th key={c} className={c.startsWith("#") ? "numeric" : ""}>{c.replace(/^#/, "")}</th>)}</tr></thead>
     <tbody>{children.map((row, i) => <tr key={i}>{row.map((cell, j) =>
       <td key={columns[j]} data-label={columns[j].replace(/^#/, "")}
         className={columns[j].startsWith("#") ? "numeric" : ""}>{cell}</td>)}</tr>)}</tbody></table>;
@@ -58,8 +58,12 @@ export function Dialog({ title, close, children }: { title: string; close: () =>
   const id = useId();
   useEffect(() => {
     const dialog = ref.current!;
+    const opener = document.activeElement;
     dialog.showModal();
-    return () => dialog.close();
+    return () => {
+      dialog.close();
+      if (opener instanceof HTMLElement && opener.isConnected) opener.focus({ preventScroll: true });
+    };
   }, []);
   return <dialog ref={ref} aria-labelledby={id} onCancel={e => { e.preventDefault(); close(); }}>
     <div className="dialog-head"><h2 id={id}>{title}</h2>

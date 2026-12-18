@@ -1,0 +1,51 @@
+.overview .heading { margin-bottom:18px }
+.business-date { color:var(--muted); margin-top:3px; font-size:13px }
+.quick > .btn:first-child { border-color:transparent; color:var(--accent) }
+.overview-metrics { padding-block:18px; margin:0 }
+.overview-metrics > div > span { display:flex; align-items:center; gap:7px }
+.overview-metrics svg { width:16px; height:16px; color:var(--accent) }
+.overview-metrics strong { margin:6px 0 2px; font-size:clamp(28px,2.2vw,32px) }
+.kitchen { border-bottom:1px solid var(--line); padding:16px 0 22px; margin-bottom:14px }
+.overview .justify-between > .btn { padding-right:4px }
+.meals { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:32px; margin-top:12px }
+.meals h3 svg { color:var(--accent) }
+.meals h3 b { font-weight:600 }
+.meals span { font-size:12px; color:var(--muted) }
+.meals progress { appearance:none; display:block; width:100%; height:6px; border:0; border-radius:8px; overflow:hidden; margin-top:10px; background:var(--active) }
+.meals progress::-webkit-progress-bar { background:var(--active) }
+.meals progress::-webkit-progress-value { background:var(--accent); border-radius:8px }
+.meals progress::-moz-progress-bar { background:var(--accent); border-radius:8px }
+.preferences { max-width:1020px }
+.preferences section { display:grid; grid-template-columns:minmax(180px,28%) minmax(0,1fr); padding:24px 0; gap:32px; border-bottom:1px solid var(--line) }
+.preferences section:last-child { border:none }
+.preferences .hint { margin-bottom:0 }
+.preferences section .stack { max-width:620px }
+@media (max-width:760px) {
+  .preferences section { grid-template-columns:minmax(0,1fr); gap:12px; padding:18px 0 }
+  .overview .heading { align-items:flex-start }
+  .overview-metrics strong { font-size:25px; margin:3px 0 }
+  .overview-metrics > div > span { gap:4px }
+  .overview-metrics svg { display:none }
+  .overview-metrics { padding-block:13px }
+  .meals { grid-template-columns:1fr; gap:14px; margin-top:8px }
+  .kitchen { padding:10px 0 16px; margin-bottom:8px }
+  .meals progress { margin-top:6px }
+  .overview h2 { font-size:16px }
+  .overview .justify-between > .btn { padding-inline:0; font-size:12px }
+}
+@media (max-width:545px) {
+  .overview .heading { position:relative }
+  .overview .heading > div:first-child { max-width:calc(100% - 120px) }
+  .business-date { font-size:12px }
+  .quick { width:100%; display:grid; grid-template-columns:1fr 1.2fr; gap:6px }
+  .quick > .btn:first-child { position:absolute; top:0; right:0; padding-inline:0; font-size:12px }
+  .quick .btn { font-size:12px; padding-inline:6px }
+}
+@media (max-width:360px) {
+  .overview-metrics > div { padding-inline:8px }
+  .overview-metrics > div > span { font-size:11px }
+  .overview-metrics strong { font-size:22px }
+  .overview h2 { font-size:15px }
+  .overview .justify-between > .btn { gap:3px }
+  .business-date { max-width:155px }
+}

@@ -91,6 +91,7 @@ th:last-child,td:last-child,.numeric { text-align:right }
 td.numeric { font-size:14px }
 tr:hover td { background:var(--soft) }
 dialog { position:fixed; inset:0; margin:auto; color:var(--ink); background:var(--paper); width:min(480px,94vw); max-height:90dvh; border-radius:10px; box-shadow:0 12px 40px #101d1726 }
+dialog { text-align:left; font-size:14px; font-weight:400; white-space:normal }
 dialog::backdrop { background:#0e1d1770 }
 body:has(dialog[open]) { overflow:hidden }
 .dialog-head,.foot { padding:12px 20px; border-bottom:1px solid var(--line); background:var(--paper) }

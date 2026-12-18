@@ -7,6 +7,7 @@ import { Shell } from "@/components/layout/shell";
 import "./globals.css";
 import "./workspace.css";
 import "./operations.css";
+import "./overview.css";
 
 export const metadata: Metadata = {
   title: "TiffinDue",

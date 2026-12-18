@@ -40,7 +40,7 @@ export function Profile({ id }: { id: string }) {
       <div>Collection date<strong className="!text-base">{dateText(c.dueDate)}</strong></div>
     </div>
     <Tabs value={tab} onChange={setTab} options={{ ledger: "Ledger", orders: "Orders", schedule: "Schedule", details: "Details" }} />
-    {tab === "ledger" && <Table columns={["Date", "Transaction", "#Change", "#Balance"]}>
+    {tab === "ledger" && <Table className="ledger" columns={["Date", "Transaction", "#Change", "#Balance"]}>
       {[["—", "Opening balance", "—", money(openingBalancePaise)], ...history]}
     </Table>}
     {tab === "orders" && <OrderList profile orders={workspace.orders.filter(o => o.customerId === id).reverse()} />}
