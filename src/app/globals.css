@@ -1,0 +1,20 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-geist-sans), sans-serif;
+}
+
+@theme {
+  --color-primary: #244b35;
+  --color-sage: #f5f7f4;
+  --color-canvas: #ffffff;
+  --color-foreground: #202923;
+  --color-border: #e0e5e1;
+  --color-overdue: #a83c35;
+  --radius-card: 8px;
+  --radius-button: 6px;
+  --spacing-sidebar: 208px;
+  --spacing-sidebar-collapsed: 64px;
+  --spacing-topbar: 52px;
+  --spacing-touch: 44px;
+}
